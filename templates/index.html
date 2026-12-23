@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Deepfake Detection</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+    <script defer
+        src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <h1>🛡️ AI Deepfake Detection</h1>
+
+    <p>
+        Upload an image to check whether it is
+        <b>Real</b> or <b>Deepfake</b>
+    </p>
+
+    <form
+        action="/predict"
+        method="POST"
+        enctype="multipart/form-data">
+
+        <div class="upload-box">
+
+            <input
+                type="file"
+                id="image"
+                name="image"
+                accept="image/*"
+                required>
+
+            <label for="image">
+                📂 Choose Image
+            </label>
+
+        </div>
+
+        <button type="submit">
+            Detect
+        </button>
+
+    </form>
+
+
+    {% if image %}
+
+    <div class="result">
+
+        <img
+            src="{{ image }}"
+            alt="Uploaded Image">
+
+        <h2>{{ label }}</h2>
+
+        <h3>
+            Confidence :
+            {{ confidence }} %
+        </h3>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
